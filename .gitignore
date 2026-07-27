@@ -1,0 +1,26 @@
+# --- Environment ---
+.env
+backend/.env
+
+# --- Go ---
+backend/server
+backend/tmp/
+*.exe
+*.test
+*.out
+
+# --- Node ---
+frontend/node_modules/
+frontend/dist/
+frontend/.astro/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# --- IDE ---
+.vscode/
+.idea/
+*.sublime-*

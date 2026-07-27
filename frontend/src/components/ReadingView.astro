@@ -1,0 +1,176 @@
+---
+---
+
+<div id="reading-root">
+  <div class="loading-wrap" id="loading-state">
+    <div class="spinner"></div>
+    <p>Generating your reading text...</p>
+    <div class="skeleton">
+      <div class="skeleton-line" style="width:75%"></div>
+      <div class="skeleton-line" style="width:45%"></div>
+      <div class="skeleton-line" style="width:90%"></div>
+      <div class="skeleton-line"></div>
+    </div>
+  </div>
+
+  <div class="error-box" id="error-state" hidden>
+    <p id="error-msg"></p>
+    <div class="error-actions">
+      <button class="btn btn-primary" data-action="retry">Try again</button>
+      <button class="btn btn-ghost" data-action="back">Change options</button>
+    </div>
+  </div>
+
+  <div id="result-state" hidden>
+    <h3 id="result-title" class="reading-title"></h3>
+    <p id="result-source" class="reading-source"></p>
+    <div id="result-text" class="reading-text"></div>
+    <div class="reading-footer">
+      <div class="reading-meta" id="result-meta"></div>
+      <button class="btn btn-ghost" data-action="back">New text</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .reading-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  @media (min-width: 640px) {
+    .reading-title { font-size: 1.5rem; }
+  }
+  .reading-source {
+    color: var(--muted);
+    font-size: 0.78rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    background: var(--primary-light);
+    border-radius: 4px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .reading-text {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--text);
+    white-space: pre-wrap;
+    margin-bottom: 2rem;
+    letter-spacing: 0.005em;
+  }
+  @media (min-width: 640px) {
+    .reading-text { font-size: 1.1rem; }
+  }
+  .reading-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .reading-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .loading-wrap {
+    text-align: center;
+    padding: 2rem 0;
+  }
+  .loading-wrap p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 0 auto;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  .skeleton {
+    text-align: left;
+    padding: 0 0.5rem;
+  }
+  .skeleton-line {
+    height: 14px;
+    border-radius: 7px;
+    background: var(--border);
+    margin-bottom: 10px;
+    animation: pulse 1.5s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+  }
+  .error-box {
+    color: #dc3545;
+    background: #fff5f5;
+    border: 1px solid #fcc;
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    .error-box {
+      background: #2d1518;
+      border-color: #5c2028;
+      color: #f87171;
+    }
+  }
+  .error-box p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  .error-actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all var(--transition);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1.5px solid var(--border);
+  }
+  .btn-ghost:hover {
+    border-color: var(--muted);
+    background: var(--primary-light);
+  }
+</style>

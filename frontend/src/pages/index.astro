@@ -1,0 +1,438 @@
+---
+import LevelPicker from '../components/LevelPicker.astro'
+import TopicPicker from '../components/TopicPicker.astro'
+import ReadingView from '../components/ReadingView.astro'
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>LevelRead — English Reader AI</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+    <link rel="alternate icon" href="/favicon/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #f5f6f8;
+        --surface: #ffffff;
+        --text: #1a1a2e;
+        --text-secondary: #586070;
+        --muted: #9098a5;
+        --primary: #4361ee;
+        --primary-hover: #3651d4;
+        --primary-light: #eef0ff;
+        --border: #e2e6ed;
+        --radius-sm: 10px;
+        --radius: 14px;
+        --radius-lg: 18px;
+        --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+        --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+        --shadow-lg: 0 8px 30px rgba(0,0,0,0.08);
+        --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+        --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        --step: 1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1118;
+          --surface: #1a1d28;
+          --text: #e8eaee;
+          --text-secondary: #9ca3b0;
+          --muted: #6b7280;
+          --primary: #5472f0;
+          --primary-hover: #6b85f2;
+          --primary-light: #1e2440;
+          --border: #2a2e3a;
+          --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+          --shadow: 0 2px 8px rgba(0,0,0,0.3);
+          --shadow-lg: 0 8px 30px rgba(0,0,0,0.4);
+        }
+      }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .container {
+        max-width: 720px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 1.5rem 1rem 3rem;
+      }
+      @media (min-width: 640px) {
+        .container {
+          padding: 3rem 1.5rem 4rem;
+        }
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+      }
+      @media (min-width: 640px) {
+        header { margin-bottom: 3rem; }
+      }
+      header .logo-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        color: inherit;
+      }
+      header img {
+        height: 36px;
+        width: auto;
+      }
+      header h1 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+      header .tagline {
+        display: none;
+      }
+      @media (min-width: 480px) {
+        header .tagline {
+          display: block;
+          color: var(--muted);
+          font-size: 0.8rem;
+          margin-left: auto;
+          font-weight: 500;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+      }
+      @media (min-width: 640px) {
+        .card { padding: 2rem; }
+      }
+      .steps-bar {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        justify-content: center;
+      }
+      .step-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--border);
+        transition: all var(--transition);
+      }
+      .step-dot.active {
+        background: var(--primary);
+        width: 28px;
+        border-radius: 4px;
+      }
+      .step-dot.done {
+        background: var(--primary-light);
+        border: 1px solid var(--primary);
+      }
+      .step {
+        display: none;
+        animation: fadeUp 0.35s ease;
+      }
+      .step.active {
+        display: block;
+      }
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .step-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+      }
+      .step-number {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--primary-light);
+        color: var(--primary);
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .step-header h2 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      @media (min-width: 640px) {
+        .step-header h2 { font-size: 1.2rem; }
+        .step-number { width: 32px; height: 32px; font-size: 0.85rem; }
+      }
+      .step-sub {
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+      }
+      .loading-wrap {
+        text-align: center;
+        padding: 2.5rem 0;
+      }
+      .loading-wrap p {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-top: 1rem;
+      }
+      .spinner {
+        width: 36px;
+        height: 36px;
+        border: 3px solid var(--border);
+        border-top-color: var(--primary);
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        margin: 0 auto;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      .skeleton {
+        text-align: left;
+        padding: 1.5rem 0;
+      }
+      .skeleton-line {
+        height: 14px;
+        border-radius: 7px;
+        background: var(--border);
+        margin-bottom: 10px;
+        animation: pulse 1.5s ease infinite;
+      }
+      .skeleton-line:last-child { width: 60%; }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 0.8; }
+      }
+      .error-box {
+        color: #dc3545;
+        background: #fff5f5;
+        border: 1px solid #fcc;
+        border-radius: var(--radius-sm);
+        padding: 1.25rem;
+        margin-top: 0.5rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        .error-box {
+          background: #2d1518;
+          border-color: #5c2028;
+          color: #f87171;
+        }
+      }
+      .error-box p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+      }
+      .fallback-notice {
+        color: var(--muted);
+        font-size: 0.78rem;
+        text-align: center;
+        margin-top: 1rem;
+        font-style: italic;
+      }
+      .footer {
+        text-align: center;
+        margin-top: 2rem;
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="app">
+      <header>
+        <a href="/" class="logo-wrap" aria-label="LevelRead home">
+          <img src="/favicon/favicon.svg" alt="" />
+          <h1>LevelRead</h1>
+        </a>
+        <span class="tagline">English Reader AI</span>
+      </header>
+
+      <div class="card">
+        <div class="steps-bar" aria-hidden="true">
+          <span class="step-dot active" data-dot="1"></span>
+          <span class="step-dot" data-dot="2"></span>
+          <span class="step-dot" data-dot="3"></span>
+        </div>
+
+        <div class="step active" data-step="1" role="tabpanel">
+          <div class="step-header">
+            <span class="step-number">1</span>
+            <h2>What's your level?</h2>
+          </div>
+          <p class="step-sub">Pick your CEFR level so I can match the text to your skills.</p>
+          <LevelPicker />
+        </div>
+
+        <div class="step" data-step="2" role="tabpanel">
+          <div class="step-header">
+            <span class="step-number">2</span>
+            <h2>What do you want to read about?</h2>
+          </div>
+          <p class="step-sub">Choose a topic or type anything you're curious about.</p>
+          <TopicPicker />
+        </div>
+
+        <div class="step" data-step="3" role="tabpanel">
+          <ReadingView />
+        </div>
+      </div>
+
+      <p class="footer">No account &middot; No data saved &middot; Stateless by design</p>
+    </div>
+
+    <script>
+      const API = '/api/generate'
+      const DOTS = 3
+
+      const state = {
+        step: 1,
+        level: '',
+        topic: '',
+        isNews: false,
+        length: 'short',
+        loading: false,
+        error: '',
+        result: null,
+      }
+
+      function setStep(n) {
+        state.step = n
+        document.querySelectorAll('.step').forEach((el, i) => {
+          el.classList.toggle('active', i + 1 === n)
+        })
+        document.querySelectorAll('.step-dot').forEach((el, i) => {
+          const pos = i + 1
+          el.classList.toggle('active', pos === n)
+          el.classList.toggle('done', pos < n)
+        })
+      }
+
+      function goBackToTopic() { setStep(2) }
+      function goBackToLevel() { state.result = null; state.error = ''; setStep(1) }
+
+      async function fetchText() {
+        state.loading = true; state.error = ''; state.result = null
+        renderStep3()
+        try {
+          const res = await fetch(API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              level: state.level,
+              topic: state.topic,
+              isNews: state.isNews,
+              length: state.length,
+            }),
+          })
+          if (!res.ok) {
+            const err = await res.json()
+            throw new Error(err.error || 'Generation failed')
+          }
+          state.result = await res.json()
+        } catch (err) {
+          state.error = err.message
+        } finally {
+          state.loading = false
+          renderStep3()
+        }
+      }
+
+      function renderStep3() {
+        const loadingEl = document.getElementById('loading-state')
+        const errorEl = document.getElementById('error-state')
+        const resultEl = document.getElementById('result-state')
+        loadingEl.hidden = !state.loading
+        errorEl.hidden = !state.error
+        resultEl.hidden = !state.result || state.loading || state.error
+
+        if (state.error) {
+          const msgs = {
+            rate_limited: 'Too many requests. Please wait a moment and try again.',
+            generation_failed: 'The service is temporarily unavailable. Please try again.',
+          }
+          document.getElementById('error-msg').textContent = msgs[state.error] || 'Something went wrong. Please try again.'
+          return
+        }
+        if (!state.result) return
+
+        document.getElementById('result-title').textContent = state.result.title
+        const src = document.getElementById('result-source')
+        if (state.result.source) src.textContent = 'Source: ' + state.result.source
+        else if (state.result.fallback) src.textContent = 'News unavailable — showing generic text'
+        else src.textContent = ''
+        document.getElementById('result-text').textContent = state.result.text
+        document.getElementById('result-meta').innerHTML =
+          '<span>' + state.result.level + '</span><span>&middot;</span><span>' +
+          (state.result.cefrVerified ? 'Verified' : 'Unverified') + '</span>'
+      }
+
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('button')
+        if (!btn) return
+
+        if (btn.closest('.level-grid')) {
+          state.level = btn.dataset.level
+          setStep(2)
+          return
+        }
+        if (btn.closest('#chips')) {
+          const chip = btn.dataset.chip; state.topic = chip
+          document.getElementById('topic-input').value = chip
+          document.querySelectorAll('.chip').forEach(el => el.classList.remove('selected'))
+          btn.classList.add('selected')
+          return
+        }
+        if (btn.id === 'btn-generate') {
+          const input = document.getElementById('topic-input')
+          state.topic = state.topic || input.value
+          if (!state.topic.trim()) return
+          state.isNews = document.getElementById('news-toggle').checked
+          state.length = document.querySelector('input[name="len"]:checked').value
+          setStep(3); fetchText()
+          return
+        }
+        if (btn.id === 'btn-back-topic') { goBackToLevel(); return }
+        if (btn.dataset.action === 'retry') { fetchText(); return }
+        if (btn.dataset.action === 'back') { goBackToTopic(); return }
+      })
+
+      document.getElementById('topic-input').addEventListener('input', function () {
+        if (this.value) document.querySelectorAll('.chip').forEach(el => el.classList.remove('selected'))
+      })
+    </script>
+  </body>
+</html>

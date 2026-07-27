@@ -1,0 +1,213 @@
+---
+const chips = [
+  'Technology', 'Science', 'Nature', 'Sports',
+  'Travel', 'Health', 'Business', 'Culture',
+];
+---
+
+<div>
+  <div class="chips" id="chips">
+    {chips.map((chip) => (
+      <button class="chip" type="button" data-chip={chip}>{chip}</button>
+    ))}
+  </div>
+
+  <div class="input-wrap">
+    <input id="topic-input" class="input" type="text" placeholder="Or write your own topic..." maxlength="100" />
+  </div>
+
+  <div class="options">
+    <label class="toggle">
+      <input type="checkbox" id="news-toggle" />
+      <span class="toggle-track">
+        <span class="toggle-thumb"></span>
+      </span>
+      <span class="toggle-label">Use latest news</span>
+    </label>
+
+    <div class="length-group">
+      <span class="length-label">Length</span>
+      <div class="segmented">
+        <input type="radio" name="len" id="len-short" value="short" checked />
+        <label for="len-short" class="seg-option">Short</label>
+        <input type="radio" name="len" id="len-long" value="long" />
+        <label for="len-long" class="seg-option">Long</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="btn-generate">Generate</button>
+    <button class="btn btn-ghost" id="btn-back-topic">Back</button>
+  </div>
+</div>
+
+<style>
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .chip {
+    padding: 0.45rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all var(--transition);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chip:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+  .chip.selected {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+  }
+  .input-wrap {
+    position: relative;
+    margin-bottom: 1.25rem;
+  }
+  .input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    font-family: inherit;
+    background: var(--surface);
+    color: var(--text);
+    transition: border-color var(--transition);
+  }
+  .input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+  }
+  .input::placeholder {
+    color: var(--muted);
+  }
+  .options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle input {
+    display: none;
+  }
+  .toggle-track {
+    width: 40px;
+    height: 22px;
+    background: var(--border);
+    border-radius: 11px;
+    position: relative;
+    transition: background var(--transition);
+  }
+  .toggle input:checked + .toggle-track {
+    background: var(--primary);
+  }
+  .toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform var(--transition);
+  }
+  .toggle input:checked + .toggle-track .toggle-thumb {
+    transform: translateX(18px);
+  }
+  .toggle-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+  .length-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .length-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .segmented {
+    display: flex;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .segmented input { display: none; }
+  .seg-option {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all var(--transition);
+    font-family: inherit;
+  }
+  .segmented input:checked + .seg-option {
+    background: var(--text);
+    color: var(--surface);
+  }
+  .actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .btn {
+    padding: 0.7rem 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all var(--transition);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    flex: 1;
+  }
+  .btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.35);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1.5px solid var(--border);
+  }
+  .btn-ghost:hover {
+    border-color: var(--muted);
+    background: var(--primary-light);
+  }
+</style>
