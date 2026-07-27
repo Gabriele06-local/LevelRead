@@ -7,31 +7,27 @@ const locales = { en, it, es, fr }
 const FALLBACK = 'en'
 
 let current = FALLBACK
-let t = locales[current]
 let listeners = []
 
-function flatten(obj, prefix = '') {
-  let result = {}
-  for (const [key, val] of Object.entries(obj)) {
-    const path = prefix ? prefix + '.' + key : key
-    if (val && typeof val === 'object' && !Array.isArray(val)) {
-      Object.assign(result, flatten(val, path))
+function resolve(obj, key) {
+  const parts = key.split('.')
+  let val = obj
+  for (const p of parts) {
+    if (val == null || typeof val !== 'object') return undefined
+    if (Array.isArray(val)) {
+      const idx = parseInt(p, 10)
+      if (isNaN(idx) || idx < 0 || idx >= val.length) return undefined
+      val = val[idx]
     } else {
-      result[path] = val
+      val = val[p]
     }
   }
-  return result
-}
-
-const flat = {}
-for (const [lang, dict] of Object.entries(locales)) {
-  flat[lang] = flatten(dict)
+  return val
 }
 
 export function setLocale(lang) {
   if (!locales[lang]) return
   current = lang
-  t = locales[lang]
   listeners.forEach(fn => fn(lang))
   document.documentElement.lang = lang
 }
@@ -41,9 +37,13 @@ export function getLocale() { return current }
 export function getAvailable() { return Object.keys(locales) }
 
 export function __(key, ...args) {
-  const val = flat[current]?.[key] ?? flat[FALLBACK]?.[key] ?? key
+  const src = locales[current] || locales[FALLBACK]
+  const fallback = locales[FALLBACK]
+  let val = resolve(src, key)
+  if (val === undefined) val = resolve(fallback, key)
+  if (val === undefined) return key
   if (typeof val === 'function') return val(...args)
-  if (args.length) return val.replace(/{(\d+)}/g, (_, i) => args[i])
+  if (args.length) return String(val).replace(/{(\d+)}/g, (_, i) => args[i])
   return val
 }
 
