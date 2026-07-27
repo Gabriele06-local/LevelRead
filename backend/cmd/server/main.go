@@ -38,6 +38,7 @@ func main() {
 
 	api := app.Group("/api")
 	api.Post("/generate", handler.Generate)
+	api.Post("/explain", handler.Explain)
 
 	port := getEnv("PORT", "8080")
 	log.Printf("Starting server on :%s", port)

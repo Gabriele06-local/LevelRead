@@ -18,6 +18,7 @@ export default {
     tryAgain: 'Try again', change: 'Change options', newText: 'New text',
     verified: 'Verified', unverified: 'Unverified',
     source: 'Source:', newsOffline: 'News unavailable — showing generic text',
+    translate: 'Translate', explanation: 'Explanation', translation: 'Translation',
     error: {
       rate_limited: 'Too many requests. Please wait a moment and try again.',
       generation_failed: 'The service is temporarily unavailable. Please try again.',

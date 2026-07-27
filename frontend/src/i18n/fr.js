@@ -18,6 +18,7 @@ export default {
     tryAgain: 'Réessayer', change: 'Modifier les options', newText: 'Nouveau texte',
     verified: 'Vérifié', unverified: 'Non vérifié',
     source: 'Source :', newsOffline: 'Actualités indisponibles — texte générique',
+    translate: 'Traduire', explanation: 'Explication', translation: 'Traduction',
     error: {
       rate_limited: 'Trop de demandes. Veuillez patienter et réessayer.',
       generation_failed: 'Le service est temporairement indisponible. Veuillez réessayer.',

@@ -18,6 +18,7 @@ export default {
     tryAgain: 'Riprova', change: 'Cambia opzioni', newText: 'Nuovo testo',
     verified: 'Verificato', unverified: 'Non verificato',
     source: 'Fonte:', newsOffline: 'Notizie non disponibili — testo generico',
+    translate: 'Traduci', explanation: 'Spiegazione', translation: 'Traduzione',
     error: {
       rate_limited: 'Troppe richieste. Aspetta un momento e riprova.',
       generation_failed: 'Il servizio non è disponibile. Riprova più tardi.',
