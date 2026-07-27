@@ -10,6 +10,7 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/joho/godotenv"
 	"github.com/levelread/backend/internal/handlers"
+	"github.com/levelread/backend/internal/kv"
 	"github.com/levelread/backend/internal/ratelimit"
 )
 
@@ -27,11 +28,13 @@ func main() {
 		AllowHeaders: "Content-Type",
 	}))
 
+	kvClient := kv.New()
+
 	rps, _ := strconv.ParseFloat(getEnv("RATE_LIMIT_RPS", "1"), 64)
 	burst, _ := strconv.Atoi(getEnv("RATE_LIMIT_BURST", "3"))
-	rl := ratelimit.New(rps, burst)
+	rl := ratelimit.New(kvClient, rps, burst)
 
-	handler := handlers.New(rl)
+	handler := handlers.New(rl, kvClient)
 
 	api := app.Group("/api")
 	api.Post("/generate", handler.Generate)

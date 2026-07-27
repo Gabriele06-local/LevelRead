@@ -6,6 +6,7 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/levelread/backend/internal/groq"
+	"github.com/levelread/backend/internal/kv"
 	"github.com/levelread/backend/internal/ratelimit"
 	"github.com/levelread/backend/internal/rss"
 )
@@ -41,11 +42,11 @@ type Handler struct {
 	rss    *rss.Fetcher
 }
 
-func New(rl *ratelimit.RateLimiter) *Handler {
+func New(rl *ratelimit.RateLimiter, kvClient *kv.Client) *Handler {
 	return &Handler{
 		rl:   rl,
 		groq: groq.New(),
-		rss:  rss.NewFetcher(),
+		rss:  rss.NewFetcher(kvClient),
 	}
 }
 

@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/levelread/backend/internal/kv"
 	"github.com/mmcdole/gofeed"
 )
 
@@ -22,7 +23,7 @@ type Fetcher struct {
 	cache  *Cache
 }
 
-func NewFetcher() *Fetcher {
+func NewFetcher(kvClient *kv.Client) *Fetcher {
 	feeds := os.Getenv("RSS_FEED_URLS")
 	urls := strings.Split(feeds, ",")
 	if len(urls) == 0 || (len(urls) == 1 && urls[0] == "") {
@@ -35,7 +36,7 @@ func NewFetcher() *Fetcher {
 	return &Fetcher{
 		urls:   urls,
 		parser: gofeed.NewParser(),
-		cache:  NewCache(60 * time.Second),
+		cache:  NewCache(kvClient, 60*time.Second),
 	}
 }
 
