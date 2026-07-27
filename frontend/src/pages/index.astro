@@ -508,14 +508,8 @@
       let selText = ''
 
       document.addEventListener('mouseup', function (e) {
-        const popup = document.getElementById('translate-popup')
-        if (popup && !popup.hidden) {
-          const el = e.target
-          if ((el && el.closest && el.closest('#tp-close')) || (!el.closest('#translate-popup') && e.target !== translateBtn)) {
-            popup.hidden = true; translateBtn.hidden = true; return
-          }
-          return
-        }
+        const pp = document.getElementById('translate-popup')
+        if (pp && !pp.hidden) return
         const sel = window.getSelection()
         const text = sel.toString().trim()
         if (!text || text.length > 500) { translateBtn.hidden = true; return }
@@ -532,6 +526,14 @@
         translateBtn.style.top = (rect.bottom + 8) + 'px'
         translateBtn.style.left = Math.max(8, rect.left + rect.width / 2 - 50) + 'px'
         translateBtn.hidden = false
+      })
+
+      document.addEventListener('click', function (e) {
+        const popup = document.getElementById('translate-popup')
+        if (!popup || popup.hidden) return
+        const el = e.target
+        if (el === translateBtn || (el.closest('#translate-popup') && !el.closest('#tp-close'))) return
+        popup.hidden = true; translateBtn.hidden = true
       })
 
       translateBtn.addEventListener('click', async function () {
