@@ -154,9 +154,9 @@
       .reading-source { color: var(--muted); font-size: 0.78rem; margin-bottom: 1.5rem; display: inline-block; padding: 0.2rem 0.6rem; background: var(--primary-light); border-radius: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
       .reading-text { font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.85; color: var(--text); margin-bottom: 2rem; letter-spacing: 0.005em }
       .reading-text p { margin-bottom: 1em }
-      .translate-btn { position: fixed; z-index: 100; padding: 0.5rem 1rem; background: var(--primary); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.25); display: none; }
+      .translate-btn { position: fixed; z-index: 100; padding: 0.5rem 1rem; background: var(--primary); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.25) }
       .translate-btn:hover { background: var(--primary-hover); }
-      .translate-popup { position: fixed; z-index: 101; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; max-width: 380px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); display: none; }
+      .translate-popup { position: fixed; z-index: 101; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; max-width: 380px; box-shadow: 0 8px 24px rgba(0,0,0,0.3) }
       .translate-popup .tp-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.4rem; }
       .translate-popup .tp-label { font-weight: 600; font-size: 0.85rem; color: var(--text); margin-bottom: 0.15rem; }
       .translate-popup .tp-text { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.8rem; line-height: 1.5; }
@@ -522,7 +522,6 @@
         if (!inReading) { translateBtn.hidden = true; return }
         selText = text
         const rect = sel.getRangeAt(0).getBoundingClientRect()
-        translateBtn.style.display = 'block'
         translateBtn.style.top = (rect.bottom + 8) + 'px'
         translateBtn.style.left = Math.max(8, rect.left + rect.width / 2 - 50) + 'px'
         translateBtn.hidden = false
@@ -531,9 +530,11 @@
       document.addEventListener('click', function (e) {
         const popup = document.getElementById('translate-popup')
         if (!popup || popup.hidden) return
-        const el = e.target
-        if (el === translateBtn || (el.closest('#translate-popup') && !el.closest('#tp-close'))) return
-        popup.hidden = true; translateBtn.hidden = true
+        let el = e.target
+        if (!(el instanceof Element)) el = el.parentElement
+        if (!el || el === translateBtn) return
+        if (el.id === 'tp-close' || el.closest('#tp-close')) { popup.hidden = true; translateBtn.hidden = true; return }
+        if (!el.closest('#translate-popup')) { popup.hidden = true; translateBtn.hidden = true }
       })
 
       translateBtn.addEventListener('click', async function () {
@@ -543,7 +544,6 @@
         const tpTrans = document.getElementById('tp-translation')
         tpExp.textContent = '...'
         tpTrans.textContent = ''
-        translatePopup.style.display = 'block'
         translatePopup.style.top = translateBtn.style.top
         translatePopup.style.left = Math.max(8, parseFloat(translateBtn.style.left || 0) - 60) + 'px'
         translatePopup.hidden = false
