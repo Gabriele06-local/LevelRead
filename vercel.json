@@ -1,0 +1,32 @@
+{
+  "services": {
+    "frontend": {
+      "root": "frontend",
+      "framework": "astro"
+    },
+    "backend": {
+      "root": "backend"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api(/.*)?",
+      "destination": {
+        "type": "service",
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "type": "service",
+        "service": "frontend"
+      }
+    }
+  ],
+  "functions": {
+    "api/*.go": {
+      "runtime": "go1.22.x"
+    }
+  }
+}
