@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"regexp"
 	"strings"
 	"time"
 )
@@ -134,17 +135,40 @@ Regole generali:
 	}
 
 	content := chatResp.Choices[0].Message.Content
-	content = strings.TrimSpace(content)
-	content = strings.TrimPrefix(content, "```json")
-	content = strings.TrimPrefix(content, "```")
-	content = strings.TrimSuffix(content, "```")
-	content = strings.TrimSpace(content)
+
+	start := strings.Index(content, "{")
+	end := strings.LastIndex(content, "}")
+	if start >= 0 && end > start {
+		content = content[start : end+1]
+	}
 
 	var result GenerateResponse
-	if err := json.Unmarshal([]byte(content), &result); err != nil {
-		result.Title = "Reading Text"
-		result.Text = content
+	if err := json.Unmarshal([]byte(content), &result); err != nil || result.Text == "" {
+		title, text := extractTitleText(content)
+		result.Title = title
+		result.Text = text
 	}
 
 	return &result, nil
+}
+
+var jsonFieldRe = regexp.MustCompile(`"(title|text)"\s*:\s*"((?:[^"\\]|\\.)*)"`)
+
+func extractTitleText(raw string) (title, text string) {
+	matches := jsonFieldRe.FindAllStringSubmatch(raw, -1)
+	for _, m := range matches {
+		val := m[2]
+		val = strings.ReplaceAll(val, `\"`, `"`)
+		val = strings.ReplaceAll(val, `\n`, "\n")
+		switch m[1] {
+		case "title":
+			title = val
+		case "text":
+			text = val
+		}
+	}
+	if text == "" {
+		text = raw
+	}
+	return
 }
