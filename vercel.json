@@ -5,23 +5,22 @@
       "framework": "astro"
     },
     "backend": {
-      "root": "backend"
+      "root": "backend",
+      "entrypoint": "cmd/server/main.go"
     }
   },
   "rewrites": [
     {
       "source": "/api(/.*)?",
       "destination": {
-        "type": "service",
         "service": "backend"
       }
     },
     {
       "source": "/(.*)",
       "destination": {
-        "type": "service",
         "service": "frontend"
       }
     }
-  ],
+  ]
 }
