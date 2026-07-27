@@ -24,9 +24,4 @@
       }
     }
   ],
-  "functions": {
-    "api/*.go": {
-      "runtime": "go1.22.x"
-    }
-  }
 }
