@@ -1,15 +1,9 @@
----
-import LevelPicker from '../components/LevelPicker.astro'
-import TopicPicker from '../components/TopicPicker.astro'
-import ReadingView from '../components/ReadingView.astro'
----
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>LevelRead — English Reader AI</title>
+    <title>LevelRead</title>
     <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
     <link rel="alternate icon" href="/favicon/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
@@ -20,14 +14,10 @@ import ReadingView from '../components/ReadingView.astro'
     <style>
       *,
       *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+      *::after { box-sizing: border-box; margin: 0; padding: 0 }
       :root {
         --bg: #f5f6f8;
-        --surface: #ffffff;
+        --surface: #fff;
         --text: #1a1a2e;
         --text-secondary: #586070;
         --muted: #9098a5;
@@ -37,238 +27,101 @@ import ReadingView from '../components/ReadingView.astro'
         --border: #e2e6ed;
         --radius-sm: 10px;
         --radius: 14px;
-        --radius-lg: 18px;
         --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
         --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
         --shadow-lg: 0 8px 30px rgba(0,0,0,0.08);
         --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-        --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        --step: 1;
+        --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1)
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0f1118;
-          --surface: #1a1d28;
-          --text: #e8eaee;
-          --text-secondary: #9ca3b0;
-          --muted: #6b7280;
-          --primary: #5472f0;
-          --primary-hover: #6b85f2;
-          --primary-light: #1e2440;
-          --border: #2a2e3a;
-          --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
-          --shadow: 0 2px 8px rgba(0,0,0,0.3);
-          --shadow-lg: 0 8px 30px rgba(0,0,0,0.4);
+          --bg: #0f1118; --surface: #1a1d28; --text: #e8eaee; --text-secondary: #9ca3b0; --muted: #6b7280;
+          --primary: #5472f0; --primary-hover: #6b85f2; --primary-light: #1e2440; --border: #2a2e3a;
+          --shadow: 0 2px 8px rgba(0,0,0,0.3); --shadow-lg: 0 8px 30px rgba(0,0,0,0.4)
         }
       }
       body {
-        font-family: var(--font);
-        background: var(--bg);
-        color: var(--text);
-        min-height: 100dvh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 0;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
+        font-family: var(--font); background: var(--bg); color: var(--text);
+        min-height: 100dvh; display: flex; flex-direction: column; align-items: center;
+        -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale
       }
-      .container {
-        max-width: 720px;
-        width: 100%;
-        margin: 0 auto;
-        padding: 1.5rem 1rem 3rem;
-      }
-      @media (min-width: 640px) {
-        .container {
-          padding: 3rem 1.5rem 4rem;
-        }
-      }
+      .container { max-width: 720px; width: 100%; margin: 0 auto; padding: 1.5rem 1rem 3rem }
+      @media (min-width: 640px) { .container { padding: 3rem 1.5rem 4rem } }
       header {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        margin-bottom: 2rem;
+        display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem;
       }
-      @media (min-width: 640px) {
-        header { margin-bottom: 3rem; }
+      @media (min-width: 640px) { header { margin-bottom: 3rem } }
+      header .logo-wrap { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: inherit }
+      header img { height: 36px; width: auto }
+      header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em }
+      header .tagline { display: none }
+      @media (min-width: 480px) { header .tagline { display: block; color: var(--muted); font-size: 0.8rem; margin-left: auto; font-weight: 500 } }
+      .lang-wrap { position: relative; margin-left: auto }
+      @media (min-width: 480px) { .lang-wrap { margin-left: 0 } }
+      .lang-btn {
+        display: flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.5rem;
+        font-size: 0.78rem; font-weight: 600; background: var(--surface); border: 1px solid var(--border);
+        border-radius: 8px; cursor: pointer; font-family: inherit; color: var(--text-secondary);
+        transition: all var(--transition); -webkit-tap-highlight-color: transparent; text-transform: uppercase;
       }
-      header .logo-wrap {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        text-decoration: none;
-        color: inherit;
+      .lang-btn:hover { border-color: var(--primary); color: var(--primary) }
+      .lang-dropdown {
+        position: absolute; top: calc(100% + 4px); right: 0;
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+        box-shadow: var(--shadow-lg); overflow: hidden; display: none; z-index: 10;
       }
-      header img {
-        height: 36px;
-        width: auto;
+      .lang-dropdown.open { display: block }
+      .lang-opt {
+        display: block; width: 100%; padding: 0.5rem 1rem; font-size: 0.82rem; font-weight: 500;
+        border: none; background: none; cursor: pointer; font-family: inherit; color: var(--text);
+        text-align: left; transition: background var(--transition);
       }
-      header h1 {
-        font-size: 1.35rem;
-        font-weight: 700;
-        letter-spacing: -0.03em;
-      }
-      header .tagline {
-        display: none;
-      }
-      @media (min-width: 480px) {
-        header .tagline {
-          display: block;
-          color: var(--muted);
-          font-size: 0.8rem;
-          margin-left: auto;
-          font-weight: 500;
-        }
-      }
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 1.5rem;
-        box-shadow: var(--shadow);
-      }
-      @media (min-width: 640px) {
-        .card { padding: 2rem; }
-      }
-      .steps-bar {
-        display: flex;
-        gap: 0.5rem;
-        margin-bottom: 2rem;
-        justify-content: center;
-      }
-      .step-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--border);
-        transition: all var(--transition);
-      }
-      .step-dot.active {
-        background: var(--primary);
-        width: 28px;
-        border-radius: 4px;
-      }
-      .step-dot.done {
-        background: var(--primary-light);
-        border: 1px solid var(--primary);
-      }
-      .step {
-        display: none;
-        animation: fadeUp 0.35s ease;
-      }
-      .step.active {
-        display: block;
-      }
-      @keyframes fadeUp {
-        from { opacity: 0; transform: translateY(12px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      .step-header {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        margin-bottom: 1.5rem;
-      }
+      .lang-opt:hover { background: var(--primary-light); color: var(--primary) }
+      .lang-opt.active { background: var(--primary-light); color: var(--primary); font-weight: 700 }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow) }
+      @media (min-width: 640px) { .card { padding: 2rem } }
+      .steps-bar { display: flex; gap: 0.5rem; margin-bottom: 2rem; justify-content: center }
+      .step-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: all var(--transition) }
+      .step-dot.active { background: var(--primary); width: 28px; border-radius: 4px }
+      .step-dot.done { background: var(--primary-light); border: 1px solid var(--primary) }
+      .step { display: none; animation: fadeUp 0.35s ease }
+      .step.active { display: block }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: translateY(0) } }
+      .step-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem }
       .step-number {
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        background: var(--primary-light);
-        color: var(--primary);
-        font-size: 0.8rem;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
+        width: 28px; height: 28px; border-radius: 50%; background: var(--primary-light);
+        color: var(--primary); font-size: 0.8rem; font-weight: 700; display: flex;
+        align-items: center; justify-content: center; flex-shrink: 0
       }
-      .step-header h2 {
-        font-size: 1.1rem;
-        font-weight: 600;
-        line-height: 1.3;
-      }
-      @media (min-width: 640px) {
-        .step-header h2 { font-size: 1.2rem; }
-        .step-number { width: 32px; height: 32px; font-size: 0.85rem; }
-      }
-      .step-sub {
-        color: var(--text-secondary);
-        font-size: 0.85rem;
-        margin-bottom: 1.5rem;
-        line-height: 1.5;
-      }
-      .loading-wrap {
-        text-align: center;
-        padding: 2.5rem 0;
-      }
-      .loading-wrap p {
-        color: var(--text-secondary);
-        font-size: 0.9rem;
-        margin-top: 1rem;
-      }
-      .spinner {
-        width: 36px;
-        height: 36px;
-        border: 3px solid var(--border);
-        border-top-color: var(--primary);
-        border-radius: 50%;
-        animation: spin 0.7s linear infinite;
-        margin: 0 auto;
-      }
-      @keyframes spin {
-        to { transform: rotate(360deg); }
-      }
-      .skeleton {
-        text-align: left;
-        padding: 1.5rem 0;
-      }
-      .skeleton-line {
-        height: 14px;
-        border-radius: 7px;
-        background: var(--border);
-        margin-bottom: 10px;
-        animation: pulse 1.5s ease infinite;
-      }
-      .skeleton-line:last-child { width: 60%; }
-      @keyframes pulse {
-        0%, 100% { opacity: 0.4; }
-        50% { opacity: 0.8; }
-      }
-      .error-box {
-        color: #dc3545;
-        background: #fff5f5;
-        border: 1px solid #fcc;
-        border-radius: var(--radius-sm);
-        padding: 1.25rem;
-        margin-top: 0.5rem;
-      }
-      @media (prefers-color-scheme: dark) {
-        .error-box {
-          background: #2d1518;
-          border-color: #5c2028;
-          color: #f87171;
-        }
-      }
-      .error-box p {
-        font-size: 0.9rem;
-        line-height: 1.5;
-        margin-bottom: 1rem;
-      }
-      .fallback-notice {
-        color: var(--muted);
-        font-size: 0.78rem;
-        text-align: center;
-        margin-top: 1rem;
-        font-style: italic;
-      }
-      .footer {
-        text-align: center;
-        margin-top: 2rem;
-        color: var(--muted);
-        font-size: 0.75rem;
-      }
+      .step-header h2 { font-size: 1.1rem; font-weight: 600; line-height: 1.3 }
+      @media (min-width: 640px) { .step-header h2 { font-size: 1.2rem }; .step-number { width: 32px; height: 32px; font-size: 0.85rem } }
+      .step-sub { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.5rem; line-height: 1.5 }
+      .footer { text-align: center; margin-top: 2rem; color: var(--muted); font-size: 0.75rem }
+
+      .loading-wrap { text-align: center; padding: 2rem 0 }
+      .loading-wrap p { color: var(--text-secondary); font-size: 0.9rem; margin-top: 1rem; margin-bottom: 1.5rem }
+      .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto }
+      @keyframes spin { to { transform: rotate(360deg) } }
+      .skeleton { text-align: left; padding: 0 0.5rem }
+      .skeleton-line { height: 14px; border-radius: 7px; background: var(--border); margin-bottom: 10px; animation: pulse 1.5s ease infinite }
+      @keyframes pulse { 0%,100% { opacity: 0.3 } 50% { opacity: 0.7 } }
+      .error-box { color: #dc3545; background: #fff5f5; border: 1px solid #fcc; border-radius: var(--radius-sm); padding: 1.25rem }
+      @media (prefers-color-scheme: dark) { .error-box { background: #2d1518; border-color: #5c2028; color: #f87171 } }
+      .error-box p { font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem }
+      .error-actions { display: flex; gap: 0.75rem }
+      .btn { padding: 0.7rem 1.4rem; font-size: 0.9rem; font-weight: 600; border: none; border-radius: var(--radius-sm); cursor: pointer; font-family: inherit; transition: all var(--transition); -webkit-tap-highlight-color: transparent }
+      .btn-primary { background: var(--primary); color: #fff; flex: 1 }
+      .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(67,97,238,0.35) }
+      .btn-ghost { background: transparent; color: var(--text-secondary); border: 1.5px solid var(--border) }
+      .btn-ghost:hover { border-color: var(--muted); background: var(--primary-light) }
+      .reading-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.35; letter-spacing: -0.01em }
+      @media (min-width: 640px) { .reading-title { font-size: 1.5rem } }
+      .reading-source { color: var(--muted); font-size: 0.78rem; margin-bottom: 1.5rem; display: inline-block; padding: 0.2rem 0.6rem; background: var(--primary-light); border-radius: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+      .reading-text { font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.85; color: var(--text); white-space: pre-wrap; margin-bottom: 2rem; letter-spacing: 0.005em }
+      @media (min-width: 640px) { .reading-text { font-size: 1.1rem } }
+      .reading-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border) }
+      .reading-meta { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--muted); font-weight: 500 }
     </style>
   </head>
   <body>
@@ -278,7 +131,11 @@ import ReadingView from '../components/ReadingView.astro'
           <img src="/favicon/favicon.svg" alt="" />
           <h1>LevelRead</h1>
         </a>
-        <span class="tagline">English Reader AI</span>
+        <div class="lang-wrap">
+          <button class="lang-btn" id="langBtn" data-i18n-tagline>EN</button>
+          <div class="lang-dropdown" id="langDropdown"></div>
+        </div>
+        <span class="tagline" data-i18n="app.tagline">English Reader AI</span>
       </header>
 
       <div class="card">
@@ -291,49 +148,135 @@ import ReadingView from '../components/ReadingView.astro'
         <div class="step active" data-step="1" role="tabpanel">
           <div class="step-header">
             <span class="step-number">1</span>
-            <h2>What's your level?</h2>
+            <h2 data-i18n="step.level">What's your level?</h2>
           </div>
-          <p class="step-sub">Pick your CEFR level so I can match the text to your skills.</p>
-          <LevelPicker />
+          <p class="step-sub" data-i18n="sub.level">Pick your CEFR level so I can match the text to your skills.</p>
+          <div id="levelPicker"></div>
         </div>
 
         <div class="step" data-step="2" role="tabpanel">
           <div class="step-header">
             <span class="step-number">2</span>
-            <h2>What do you want to read about?</h2>
+            <h2 data-i18n="step.topic">What do you want to read about?</h2>
           </div>
-          <p class="step-sub">Choose a topic or type anything you're curious about.</p>
-          <TopicPicker />
+          <p class="step-sub" data-i18n="sub.topic">Choose a topic or type anything you are curious about.</p>
+          <div id="topicPicker"></div>
         </div>
 
         <div class="step" data-step="3" role="tabpanel">
-          <ReadingView />
+          <div id="readingRoot"></div>
         </div>
       </div>
 
-      <p class="footer">No account &middot; No data saved &middot; Stateless by design</p>
+      <p class="footer" data-i18n="app.footer">No account &middot; No data saved &middot; Stateless by design</p>
     </div>
 
-    <script>
-      const API = '/api/generate'
-      const DOTS = 3
+    <script type="module">
+      import { setLocale, getLocale, getAvailable, __, onChange } from '../i18n/index.js'
 
-      const state = {
-        step: 1,
-        level: '',
-        topic: '',
-        isNews: false,
-        length: 'short',
-        loading: false,
-        error: '',
-        result: null,
+      const API = '/api/generate'
+      const state = { step: 1, level: '', topic: '', isNews: false, length: 'short', loading: false, error: '', result: null }
+      let currentLang = getLocale()
+
+      // --- i18n DOM updates ---
+      function translateAll() {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n
+          el.textContent = __(key)
+        })
+        updateLevelLabels()
+        updateTopicPicker()
+        updateReadingView()
+        updateLangBtn()
       }
 
+      function updateLevelLabels() {
+        const grid = document.getElementById('levelPicker')
+        if (!grid) return
+        grid.querySelectorAll('.level-btn').forEach(btn => {
+          const lvl = btn.dataset.level
+          const label = btn.querySelector('.level-label')
+          if (label) label.textContent = __(`level.${lvl}`)
+        })
+      }
+
+      function updateTopicPicker() {
+        const wrap = document.getElementById('topicPicker')
+        if (!wrap) return
+        const placeholder = wrap.querySelector('#topic-input')
+        if (placeholder) placeholder.placeholder = __('topic.placeholder')
+        const newsLabel = wrap.querySelector('.toggle-label')
+        if (newsLabel) newsLabel.textContent = __('topic.news')
+        const lengthLabel = wrap.querySelector('.length-label')
+        if (lengthLabel) lengthLabel.textContent = __('topic.length')
+        const shortLabel = wrap.querySelector('label[for="len-short"]')
+        if (shortLabel) shortLabel.textContent = __('topic.short')
+        const longLabel = wrap.querySelector('label[for="len-long"]')
+        if (longLabel) longLabel.textContent = __('topic.long')
+        const genBtn = wrap.querySelector('#btn-generate')
+        if (genBtn) genBtn.textContent = __('topic.generate')
+        const backBtn = wrap.querySelector('#btn-back-topic')
+        if (backBtn) backBtn.textContent = __('topic.back')
+        // chips
+        const chips = wrap.querySelectorAll('.chip')
+        const chipKeys = ['Technology', 'Science', 'Nature', 'Sports', 'Travel', 'Health', 'Business', 'Culture']
+        chips.forEach((el, i) => {
+          if (i < chipKeys.length) el.textContent = __(`topic.chips.${i}`)
+        })
+      }
+
+      function updateReadingView() {
+        const root = document.getElementById('readingRoot')
+        if (!root) return
+        const loadingP = root.querySelector('.loading-wrap p')
+        if (loadingP) loadingP.textContent = __('reading.loading')
+        const retryBtn = root.querySelector('[data-action="retry"]')
+        if (retryBtn) retryBtn.textContent = __('reading.tryAgain')
+        const changeBtn = root.querySelectorAll('[data-action="back"]')
+        if (changeBtn[0]) changeBtn[0].textContent = __('reading.change')
+        if (changeBtn[1]) changeBtn[1].textContent = __('reading.newText')
+      }
+
+      function updateLangBtn() {
+        const btn = document.getElementById('langBtn')
+        if (btn) btn.textContent = currentLang.toUpperCase()
+      }
+
+      function renderLangDropdown() {
+        const dd = document.getElementById('langDropdown')
+        const langs = getAvailable()
+        dd.innerHTML = langs.map(l => `
+          <button class="lang-opt${l === currentLang ? ' active' : ''}" data-lang="${l}">${l.toUpperCase()}</button>
+        `).join('')
+      }
+
+      onChange(lang => {
+        currentLang = lang
+        translateAll()
+        renderLangDropdown()
+      })
+
+      // --- Language switcher ---
+      document.getElementById('langBtn').addEventListener('click', () => {
+        document.getElementById('langDropdown').classList.toggle('open')
+      })
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.lang-wrap')) {
+          document.getElementById('langDropdown').classList.remove('open')
+        }
+      })
+      document.getElementById('langDropdown').addEventListener('click', (e) => {
+        const opt = e.target.closest('.lang-opt')
+        if (!opt) return
+        setLocale(opt.dataset.lang)
+        localStorage.setItem('locale', opt.dataset.lang)
+        document.getElementById('langDropdown').classList.remove('open')
+      })
+
+      // --- Step management ---
       function setStep(n) {
         state.step = n
-        document.querySelectorAll('.step').forEach((el, i) => {
-          el.classList.toggle('active', i + 1 === n)
-        })
+        document.querySelectorAll('.step').forEach((el, i) => el.classList.toggle('active', i + 1 === n))
         document.querySelectorAll('.step-dot').forEach((el, i) => {
           const pos = i + 1
           el.classList.toggle('active', pos === n)
@@ -344,6 +287,7 @@ import ReadingView from '../components/ReadingView.astro'
       function goBackToTopic() { setStep(2) }
       function goBackToLevel() { state.result = null; state.error = ''; setStep(1) }
 
+      // --- API call ---
       async function fetchText() {
         state.loading = true; state.error = ''; state.result = null
         renderStep3()
@@ -352,69 +296,129 @@ import ReadingView from '../components/ReadingView.astro'
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              level: state.level,
-              topic: state.topic,
-              isNews: state.isNews,
-              length: state.length,
+              level: state.level, topic: state.topic,
+              isNews: state.isNews, length: state.length,
             }),
           })
-          if (!res.ok) {
-            const err = await res.json()
-            throw new Error(err.error || 'Generation failed')
-          }
+          if (!res.ok) { const err = await res.json(); throw new Error(err.error || 'generation_failed') }
           state.result = await res.json()
-        } catch (err) {
-          state.error = err.message
-        } finally {
-          state.loading = false
-          renderStep3()
-        }
+        } catch (err) { state.error = err.message }
+        finally { state.loading = false; renderStep3() }
       }
 
       function renderStep3() {
         const loadingEl = document.getElementById('loading-state')
         const errorEl = document.getElementById('error-state')
         const resultEl = document.getElementById('result-state')
+        if (!loadingEl) return
         loadingEl.hidden = !state.loading
         errorEl.hidden = !state.error
         resultEl.hidden = !state.result || state.loading || state.error
-
         if (state.error) {
-          const msgs = {
-            rate_limited: 'Too many requests. Please wait a moment and try again.',
-            generation_failed: 'The service is temporarily unavailable. Please try again.',
-          }
-          document.getElementById('error-msg').textContent = msgs[state.error] || 'Something went wrong. Please try again.'
+          const key = state.error === 'rate_limited' ? 'reading.error.rate_limited'
+            : state.error === 'generation_failed' ? 'reading.error.generation_failed'
+            : 'reading.error.default'
+          document.getElementById('error-msg').textContent = __(key)
           return
         }
         if (!state.result) return
-
         document.getElementById('result-title').textContent = state.result.title
         const src = document.getElementById('result-source')
-        if (state.result.source) src.textContent = 'Source: ' + state.result.source
-        else if (state.result.fallback) src.textContent = 'News unavailable — showing generic text'
+        if (state.result.source) src.textContent = __('reading.source') + ' ' + state.result.source
+        else if (state.result.fallback) src.textContent = __('reading.newsOffline')
         else src.textContent = ''
         document.getElementById('result-text').textContent = state.result.text
         document.getElementById('result-meta').innerHTML =
           '<span>' + state.result.level + '</span><span>&middot;</span><span>' +
-          (state.result.cefrVerified ? 'Verified' : 'Unverified') + '</span>'
+          (state.result.cefrVerified ? __('reading.verified') : __('reading.unverified')) + '</span>'
       }
 
+      // --- Render level picker ---
+      function renderLevelPicker() {
+        const levels = ['A1-A2', 'B1', 'B1-B2', 'C1', 'C1-C2', 'C2']
+        const grid = document.getElementById('levelPicker')
+        grid.innerHTML = `<div class="level-grid">${levels.map(lvl => `
+          <button class="level-btn" data-level="${lvl}" type="button">
+            <span class="level-code">${lvl}</span>
+            <span class="level-label">${__(`level.${lvl}`)}</span>
+          </button>
+        `).join('')}</div>`
+      }
+
+      // --- Render topic picker ---
+      function renderTopicPicker() {
+        const wrap = document.getElementById('topicPicker')
+        const chipKeys = ['Technology', 'Science', 'Nature', 'Sports', 'Travel', 'Health', 'Business', 'Culture']
+        wrap.innerHTML = `
+          <div class="chips" id="chips">${chipKeys.map((c, i) => `
+            <button class="chip" type="button" data-chip="${c}">${__(`topic.chips.${i}`)}</button>
+          `).join('')}</div>
+          <div class="input-wrap"><input id="topic-input" class="input" type="text" placeholder="${__('topic.placeholder')}" maxlength="100" /></div>
+          <div class="options">
+            <label class="toggle">
+              <input type="checkbox" id="news-toggle" />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span class="toggle-label">${__('topic.news')}</span>
+            </label>
+            <div class="length-group">
+              <span class="length-label">${__('topic.length')}</span>
+              <div class="segmented">
+                <input type="radio" name="len" id="len-short" value="short" checked />
+                <label for="len-short" class="seg-option">${__('topic.short')}</label>
+                <input type="radio" name="len" id="len-long" value="long" />
+                <label for="len-long" class="seg-option">${__('topic.long')}</label>
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btn-generate">${__('topic.generate')}</button>
+            <button class="btn btn-ghost" id="btn-back-topic">${__('topic.back')}</button>
+          </div>`
+      }
+
+      // --- Render reading view ---
+      function renderReadingView() {
+        document.getElementById('readingRoot').innerHTML = `
+          <div class="loading-wrap" id="loading-state">
+            <div class="spinner"></div>
+            <p>${__('reading.loading')}</p>
+            <div class="skeleton">
+              <div class="skeleton-line" style="width:75%"></div>
+              <div class="skeleton-line" style="width:45%"></div>
+              <div class="skeleton-line" style="width:90%"></div>
+              <div class="skeleton-line"></div>
+            </div>
+          </div>
+          <div class="error-box" id="error-state" hidden>
+            <p id="error-msg"></p>
+            <div class="error-actions">
+              <button class="btn btn-primary" data-action="retry">${__('reading.tryAgain')}</button>
+              <button class="btn btn-ghost" data-action="back">${__('reading.change')}</button>
+            </div>
+          </div>
+          <div id="result-state" hidden>
+            <h3 id="result-title" class="reading-title"></h3>
+            <p id="result-source" class="reading-source"></p>
+            <div id="result-text" class="reading-text"></div>
+            <div class="reading-footer">
+              <div class="reading-meta" id="result-meta"></div>
+              <button class="btn btn-ghost" data-action="back">${__('reading.newText')}</button>
+            </div>
+          </div>`
+      }
+
+      // --- Event handling ---
       document.addEventListener('click', function (e) {
         const btn = e.target.closest('button')
         if (!btn) return
-
-        if (btn.closest('.level-grid')) {
-          state.level = btn.dataset.level
-          setStep(2)
-          return
+        if (btn.closest('.level-grid') && btn.dataset.level) {
+          state.level = btn.dataset.level; setStep(2); return
         }
-        if (btn.closest('#chips')) {
-          const chip = btn.dataset.chip; state.topic = chip
-          document.getElementById('topic-input').value = chip
+        if (btn.closest('#chips') && btn.dataset.chip) {
+          state.topic = btn.dataset.chip
+          document.getElementById('topic-input').value = btn.dataset.chip
           document.querySelectorAll('.chip').forEach(el => el.classList.remove('selected'))
-          btn.classList.add('selected')
-          return
+          btn.classList.add('selected'); return
         }
         if (btn.id === 'btn-generate') {
           const input = document.getElementById('topic-input')
@@ -422,17 +426,25 @@ import ReadingView from '../components/ReadingView.astro'
           if (!state.topic.trim()) return
           state.isNews = document.getElementById('news-toggle').checked
           state.length = document.querySelector('input[name="len"]:checked').value
-          setStep(3); fetchText()
-          return
+          setStep(3); fetchText(); return
         }
         if (btn.id === 'btn-back-topic') { goBackToLevel(); return }
         if (btn.dataset.action === 'retry') { fetchText(); return }
         if (btn.dataset.action === 'back') { goBackToTopic(); return }
       })
 
-      document.getElementById('topic-input').addEventListener('input', function () {
-        if (this.value) document.querySelectorAll('.chip').forEach(el => el.classList.remove('selected'))
+      document.addEventListener('input', function (e) {
+        if (e.target.id === 'topic-input' && e.target.value) {
+          document.querySelectorAll('.chip').forEach(el => el.classList.remove('selected'))
+        }
       })
+
+      // --- Init ---
+      renderLevelPicker()
+      renderTopicPicker()
+      renderReadingView()
+      renderLangDropdown()
+      translateAll()
     </script>
   </body>
 </html>
