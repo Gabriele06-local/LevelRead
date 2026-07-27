@@ -152,7 +152,8 @@
       .reading-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.35; letter-spacing: -0.01em }
       @media (min-width: 640px) { .reading-title { font-size: 1.5rem } }
       .reading-source { color: var(--muted); font-size: 0.78rem; margin-bottom: 1.5rem; display: inline-block; padding: 0.2rem 0.6rem; background: var(--primary-light); border-radius: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-      .reading-text { font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.85; color: var(--text); white-space: pre-wrap; margin-bottom: 2rem; letter-spacing: 0.005em }
+      .reading-text { font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.85; color: var(--text); margin-bottom: 2rem; letter-spacing: 0.005em }
+      .reading-text p { margin-bottom: 1em }
       @media (min-width: 640px) { .reading-text { font-size: 1.1rem } }
       .reading-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border) }
       .reading-meta { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--muted); font-weight: 500 }
@@ -361,7 +362,8 @@
         if (state.result.source) src.textContent = __('reading.source') + ' ' + state.result.source
         else if (state.result.fallback) src.textContent = __('reading.newsOffline')
         else src.textContent = ''
-        document.getElementById('result-text').textContent = state.result.text
+        document.getElementById('result-text').innerHTML = state.result.text
+          .split(/\n\s*\n/).map(p => `<p>${p.trim()}</p>`).join('')
         document.getElementById('result-meta').innerHTML =
           '<span>' + state.result.level + '</span><span>&middot;</span><span>' +
           (state.result.cefrVerified ? __('reading.verified') : __('reading.unverified')) + '</span>'
